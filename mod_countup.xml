@@ -13,40 +13,16 @@
         <folder>language</folder>
     </files>
     <media destination="mod_countup" folder="media">
-        <filename>countup.css</filename>
+        <filename>joomla.asset.json</filename>
+        <folder>css</folder>
     </media>
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <field
-                    name="target"
-                    type="number"
-                    label="MOD_COUNTUP_FIELD_TARGET_LABEL"
-                    description="MOD_COUNTUP_FIELD_TARGET_DESC"
-                    default="1234"
-                    min="0"
-                    required="true"
-                />
-                <field
-                    name="prefix"
-                    type="text"
-                    label="MOD_COUNTUP_FIELD_PREFIX_LABEL"
-                    description="MOD_COUNTUP_FIELD_PREFIX_DESC"
-                    default=""
-                />
-                <field
-                    name="suffix"
-                    type="text"
-                    label="MOD_COUNTUP_FIELD_SUFFIX_LABEL"
-                    description="MOD_COUNTUP_FIELD_SUFFIX_DESC"
-                    default=""
-                />
-                <field
-                    name="separator"
-                    type="list"
-                    label="MOD_COUNTUP_FIELD_SEPARATOR_LABEL"
-                    default=","
-                >
+                <field name="target" type="number" label="MOD_COUNTUP_FIELD_TARGET_LABEL" description="MOD_COUNTUP_FIELD_TARGET_DESC" default="1234" min="0" required="true" />
+                <field name="prefix" type="text" label="MOD_COUNTUP_FIELD_PREFIX_LABEL" description="MOD_COUNTUP_FIELD_PREFIX_DESC" default="" />
+                <field name="suffix" type="text" label="MOD_COUNTUP_FIELD_SUFFIX_LABEL" description="MOD_COUNTUP_FIELD_SUFFIX_DESC" default="" />
+                <field name="separator" type="list" label="MOD_COUNTUP_FIELD_SEPARATOR_LABEL" default=",">
                     <option value=",">1,234</option>
                     <option value=".">1.234</option>
                     <option value=" ">1 234</option>
