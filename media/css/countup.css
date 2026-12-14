@@ -12,7 +12,7 @@
     display: none;
 }
 
-@supports (view-timeline-name: --countup-view) and (animation-timeline: --countup-view) {
+@supports (view-timeline-name: --countup-view) and (animation-timeline: --countup-view) and (animation-range: entry) {
     .countup {
         view-timeline-name: --countup-view;
         view-timeline-axis: block;
@@ -38,7 +38,7 @@
     .countup__track {
         display: flex;
         flex-direction: column;
-        animation: countup-roll linear both;
+        animation: countup-roll 1ms linear both;
         animation-timeline: --countup-view;
         animation-range: entry 0% entry 100%;
         will-change: transform;
