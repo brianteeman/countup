@@ -13,6 +13,7 @@ $target    = max(0, (int) $params->get('target', 0));
 $prefix    = (string) $params->get('prefix', '');
 $suffix    = (string) $params->get('suffix', '');
 $separator = (string) $params->get('separator', ',');
+$separator = $separator === 'none' ? '' : $separator;
 
 $digits = str_split((string) $target);
 $numberOfDigits = count($digits);
