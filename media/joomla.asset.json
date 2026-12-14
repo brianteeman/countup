@@ -1,0 +1,15 @@
+{
+    "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+    "name": "mod_countup",
+    "version": "1.0.0",
+    "description": "Count Up module styles",
+    "license": "GPL-2.0-or-later",
+    "assets": [
+        {
+            "name": "mod_countup.countup",
+            "type": "style",
+            "uri": "mod_countup/countup.css",
+            "version": "1.0.0"
+        }
+    ]
+}
