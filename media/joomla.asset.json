@@ -8,7 +8,7 @@
         {
             "name": "mod_countup.countup",
             "type": "style",
-            "uri": "mod_countup/css/countup.css",
+            "uri": "mod_countup/countup.css",
             "version": "1.0.0"
         }
     ]
