@@ -1,76 +1,68 @@
+@property --value {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0;
+}
+
 .countup {
     display: inline-flex;
     align-items: baseline;
     font-variant-numeric: tabular-nums;
 }
 
-.countup__static {
-    display: inline;
+.countup__number {
+    display: inline-flex;
+    counter-reset: value calc(var(--value));
+    animation: countup-in 0.6s ease-out both;
 }
 
-.countup__reels {
-    display: none;
+.countup__number::after {
+    content: counter(value);
+    position: absolute;
+    clip-path: inset(50%);
 }
 
-@supports (view-timeline-name: --countup-view) and (animation-timeline: --countup-view) and (animation-range: entry) {
-    .countup {
-        view-timeline-name: --countup-view;
-        view-timeline-axis: block;
-    }
-
-    .countup__static {
-        display: none;
-    }
-
-    .countup__reels {
-        display: inline-flex;
-        align-items: baseline;
-    }
-
-    .countup__digit {
-        display: inline-block;
-        height: 1em;
-        line-height: 1;
-        overflow: hidden;
-        vertical-align: bottom;
-    }
-
-    .countup__track {
-        display: flex;
-        flex-direction: column;
-        animation: countup-roll auto linear both;
-        animation-timeline: --countup-view;
-        animation-range: entry 0% entry 100%;
-        will-change: transform;
-    }
-
-    .countup__track > span {
-        display: block;
-        height: 1em;
-        line-height: 1;
-    }
-
-    .countup__separator {
-        white-space: pre;
-    }
+.countup__digit {
+    display: inline-flex;
+    height: 1lh;
+    overflow: clip;
+    font-variant-numeric: tabular-nums;
 }
 
-@keyframes countup-roll {
+.countup__digit::before {
+    content: "0\\A 1\\A 2\\A 3\\A 4\\A 5\\A 6\\A 7\\A 8\\A 9\\A 0" / "";
+    white-space: pre;
+    --count: round(down, var(--value) / var(--place));
+    --rest: mod(var(--value), var(--place));
+    --carry: max(0, var(--rest) - var(--place) + 1);
+    --lines: calc(mod(var(--count), 10) + var(--carry));
+    translate: 0 calc(var(--lines) * -1lh);
+}
+
+.countup__digit,
+.countup__separator {
+    --reach: max(var(--value), 1) - var(--place) + 1;
+    --show: clamp(0, var(--reach), 1);
+    max-width: calc(var(--show) * 1em);
+    opacity: var(--show);
+}
+
+.countup__separator {
+    white-space: pre;
+}
+
+@keyframes countup-in {
     from {
-        transform: translateY(0);
+        --value: 0;
     }
 
     to {
-        transform: translateY(var(--countup-end));
+        --value: var(--target);
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .countup__static {
-        display: inline !important;
-    }
-
-    .countup__reels {
-        display: none !important;
+    .countup__number {
+        animation: none;
     }
 }
