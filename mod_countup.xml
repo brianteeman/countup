@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="module" client="site" method="upgrade">
+    <name>MOD_COUNTUP_NAME</name>
+    <version>1.0.0</version>
+    <creationDate>December 2026</creationDate>
+    <author>Brian Teeman</author>
+    <description>MOD_COUNTUP_DESCRIPTION</description>
+    <namespace path="src">Brian\Module\Countup</namespace>
+    <files>
+        <folder module="mod_countup">services</folder>
+        <folder>src</folder>
+        <folder>tmpl</folder>
+        <folder>language</folder>
+    </files>
+    <media destination="mod_countup" folder="media">
+        <filename>countup.css</filename>
+    </media>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field
+                    name="target"
+                    type="number"
+                    label="MOD_COUNTUP_FIELD_TARGET_LABEL"
+                    description="MOD_COUNTUP_FIELD_TARGET_DESC"
+                    default="1234"
+                    min="0"
+                    required="true"
+                />
+                <field
+                    name="prefix"
+                    type="text"
+                    label="MOD_COUNTUP_FIELD_PREFIX_LABEL"
+                    description="MOD_COUNTUP_FIELD_PREFIX_DESC"
+                    default=""
+                />
+                <field
+                    name="suffix"
+                    type="text"
+                    label="MOD_COUNTUP_FIELD_SUFFIX_LABEL"
+                    description="MOD_COUNTUP_FIELD_SUFFIX_DESC"
+                    default=""
+                />
+                <field
+                    name="separator"
+                    type="list"
+                    label="MOD_COUNTUP_FIELD_SEPARATOR_LABEL"
+                    default=","
+                >
+                    <option value=",">1,234</option>
+                    <option value=".">1.234</option>
+                    <option value=" ">1 234</option>
+                    <option value="">1234</option>
+                </field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
