@@ -6,6 +6,7 @@
 
 .countup {
     display: inline-flex;
+    font-size: 6em;
     align-items: baseline;
     font-variant-numeric: tabular-nums;
 }
