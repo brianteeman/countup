@@ -36,9 +36,9 @@ class Dispatcher implements DispatcherInterface
 
         $params = new Registry($this->module->params);
 
-        $this->app->getDocument()
-            ->getWebAssetManager()
-            ->registerAndUseStyle('mod_countup.countup', 'mod_countup/countup.css');
+        $wa = $this->app->getDocument()->getWebAssetManager();
+        $wa->getRegistry()->addExtensionRegistryFile('mod_countup');
+        $wa->useStyle('mod_countup.countup');
 
         require ModuleHelper::getLayoutPath('mod_countup');
     }
