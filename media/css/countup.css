@@ -5,10 +5,26 @@
 }
 
 .countup {
-    display: inline-flex;
-    font-size: 6em;
-    align-items: baseline;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     font-variant-numeric: tabular-nums;
+}
+
+.countup__value {
+    display: inline-flex;
+    align-items: baseline;
+    font-size: var(--countup-font-size, 3em);
+}
+
+.countup__label {
+    font-size: 1.1em;
+    font-weight: 600;
+}
+
+.countup__description,
+.countup__link {
+    font-size: 0.9em;
 }
 
 .countup__number {
