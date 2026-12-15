@@ -86,6 +86,28 @@
                     max="10"
                     step="0.1"
                 />
+                <field
+                    name="background_color"
+                    type="color"
+                    label="MOD_COUNTUP_FIELD_BACKGROUND_COLOR_LABEL"
+                    description="MOD_COUNTUP_FIELD_BACKGROUND_COLOR_DESC"
+                    default=""
+                />
+                <field
+                    name="background_image"
+                    type="media"
+                    label="MOD_COUNTUP_FIELD_BACKGROUND_IMAGE_LABEL"
+                    description="MOD_COUNTUP_FIELD_BACKGROUND_IMAGE_DESC"
+                    directory="images"
+                    preview="true"
+                />
+                <field
+                    name="font_color"
+                    type="color"
+                    label="MOD_COUNTUP_FIELD_FONT_COLOR_LABEL"
+                    description="MOD_COUNTUP_FIELD_FONT_COLOR_DESC"
+                    default=""
+                />
             </fieldset>
         </fields>
     </config>
