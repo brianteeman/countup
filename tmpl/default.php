@@ -17,7 +17,28 @@ $separator   = $separator === 'none' ? '' : $separator;
 $label       = (string) $params->get('label', '');
 $description = (string) $params->get('description', '');
 $link        = (string) $params->get('link', '');
-$fontSize    = max(1, min(10, (float) $params->get('font_size', 3)));
+$fontSize       = max(1, min(10, (float) $params->get('font_size', 3)));
+$backgroundColor = (string) $params->get('background_color', '');
+$backgroundImage = (string) $params->get('background_image', '');
+$fontColor       = (string) $params->get('font_color', '');
+
+$styles = [
+    '--countup-font-size: ' . $fontSize . 'em',
+];
+
+if ($backgroundColor !== '') {
+    $styles[] = '--countup-background-color: ' . htmlspecialchars($backgroundColor, ENT_QUOTES, 'UTF-8');
+}
+
+if ($backgroundImage !== '') {
+    $styles[] = '--countup-background-image: url("' . htmlspecialchars($backgroundImage, ENT_QUOTES, 'UTF-8') . '")';
+}
+
+if ($fontColor !== '') {
+    $styles[] = '--countup-font-color: ' . htmlspecialchars($fontColor, ENT_QUOTES, 'UTF-8');
+}
+
+$styleAttribute = implode('; ', $styles);
 
 $digits = str_split((string) $target);
 $numberOfDigits = count($digits);
@@ -25,7 +46,7 @@ $formattedTarget = number_format($target, 0, '.', $separator);
 $accessibleLabel = $prefix . $formattedTarget . $suffix . ($label !== '' ? ' ' . $label : '');
 ?>
 
-<div class="countup" style="--countup-font-size: <?php echo $fontSize; ?>em">
+<div class="countup" style="<?php echo $styleAttribute; ?>">
     <output class="countup__value" aria-label="<?php echo htmlspecialchars($accessibleLabel, ENT_QUOTES, 'UTF-8'); ?>">
         <span class="countup__prefix" aria-hidden="true"><?php echo htmlspecialchars($prefix, ENT_QUOTES, 'UTF-8'); ?></span>
         <span class="countup__number" style="--target: <?php echo $target; ?>; --value: <?php echo $target; ?>; --countup-width: <?php echo strlen($formattedTarget); ?>ch" aria-hidden="true">
