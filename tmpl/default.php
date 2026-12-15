@@ -9,30 +9,46 @@
 
 defined('_JEXEC') or die;
 
-$target    = max(0, (int) $params->get('target', 0));
-$prefix    = (string) $params->get('prefix', '');
-$suffix    = (string) $params->get('suffix', '');
-$separator = (string) $params->get('separator', ',');
-$separator = $separator === 'none' ? '' : $separator;
+$target      = max(0, (int) $params->get('target', 0));
+$prefix      = (string) $params->get('prefix', '');
+$suffix      = (string) $params->get('suffix', '');
+$separator   = (string) $params->get('separator', ',');
+$separator   = $separator === 'none' ? '' : $separator;
+$label       = (string) $params->get('label', '');
+$description = (string) $params->get('description', '');
+$link        = (string) $params->get('link', '');
+$fontSize    = max(1, min(10, (float) $params->get('font_size', 3)));
 
 $digits = str_split((string) $target);
 $numberOfDigits = count($digits);
 $formattedTarget = number_format($target, 0, '.', $separator);
+$accessibleLabel = $prefix . $formattedTarget . $suffix . ($label !== '' ? ' ' . $label : '');
 ?>
 
-<output class="countup" aria-label="<?php echo htmlspecialchars($prefix . $formattedTarget . $suffix, ENT_QUOTES, 'UTF-8'); ?>">
-    <span class="countup__prefix" aria-hidden="true"><?php echo htmlspecialchars($prefix, ENT_QUOTES, 'UTF-8'); ?></span>
-    <span class="countup__number" style="--target: <?php echo $target; ?>; --value: <?php echo $target; ?>; --countup-width: <?php echo strlen($formattedTarget); ?>ch" aria-hidden="true">
-        <?php foreach ($digits as $index => $digit) : ?>
-            <?php
-            $place = 10 ** ($numberOfDigits - $index - 1);
-            $remaining = $numberOfDigits - $index - 1;
-            ?>
-            <span class="countup__digit" style="--place: <?php echo $place; ?>"></span>
-            <?php if ($remaining > 0 && $remaining % 3 === 0 && $separator !== '') : ?>
-                <span class="countup__separator" style="--place: <?php echo $place; ?>"><?php echo htmlspecialchars($separator, ENT_QUOTES, 'UTF-8'); ?></span>
-            <?php endif; ?>
-        <?php endforeach; ?>
-    </span>
-    <span class="countup__suffix" aria-hidden="true"><?php echo htmlspecialchars($suffix, ENT_QUOTES, 'UTF-8'); ?></span>
-</output>
+<div class="countup" style="--countup-font-size: <?php echo $fontSize; ?>em">
+    <output class="countup__value" aria-label="<?php echo htmlspecialchars($accessibleLabel, ENT_QUOTES, 'UTF-8'); ?>">
+        <span class="countup__prefix" aria-hidden="true"><?php echo htmlspecialchars($prefix, ENT_QUOTES, 'UTF-8'); ?></span>
+        <span class="countup__number" style="--target: <?php echo $target; ?>; --value: <?php echo $target; ?>; --countup-width: <?php echo strlen($formattedTarget); ?>ch" aria-hidden="true">
+            <?php foreach ($digits as $index => $digit) : ?>
+                <?php
+                $place = 10 ** ($numberOfDigits - $index - 1);
+                $remaining = $numberOfDigits - $index - 1;
+                ?>
+                <span class="countup__digit" style="--place: <?php echo $place; ?>"></span>
+                <?php if ($remaining > 0 && $remaining % 3 === 0 && $separator !== '') : ?>
+                    <span class="countup__separator" style="--place: <?php echo $place; ?>"><?php echo htmlspecialchars($separator, ENT_QUOTES, 'UTF-8'); ?></span>
+                <?php endif; ?>
+            <?php endforeach; ?>
+        </span>
+        <span class="countup__suffix" aria-hidden="true"><?php echo htmlspecialchars($suffix, ENT_QUOTES, 'UTF-8'); ?></span>
+    </output>
+    <?php if ($label !== '') : ?>
+        <div class="countup__label"><?php echo htmlspecialchars($label, ENT_QUOTES, 'UTF-8'); ?></div>
+    <?php endif; ?>
+    <?php if ($description !== '') : ?>
+        <div class="countup__description"><?php echo nl2br(htmlspecialchars($description, ENT_QUOTES, 'UTF-8')); ?></div>
+    <?php endif; ?>
+    <?php if ($link !== '') : ?>
+        <a class="countup__link" href="<?php echo htmlspecialchars($link, ENT_QUOTES, 'UTF-8'); ?>"><?php echo htmlspecialchars($link, ENT_QUOTES, 'UTF-8'); ?></a>
+    <?php endif; ?>
+</div>
