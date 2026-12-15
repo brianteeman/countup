@@ -19,19 +19,73 @@
     <config>
         <fields name="params">
             <fieldset name="basic">
-                <field name="target" type="number" label="MOD_COUNTUP_FIELD_TARGET_LABEL" description="MOD_COUNTUP_FIELD_TARGET_DESC" default="1234" min="0" required="true" />
-                <field name="prefix" type="text" label="MOD_COUNTUP_FIELD_PREFIX_LABEL" description="MOD_COUNTUP_FIELD_PREFIX_DESC" default="" />
-                <field name="suffix" type="text" label="MOD_COUNTUP_FIELD_SUFFIX_LABEL" description="MOD_COUNTUP_FIELD_SUFFIX_DESC" default="" />
-                <field name="separator" type="list" label="MOD_COUNTUP_FIELD_SEPARATOR_LABEL" default=",">
+                <field
+                    name="target"
+                    type="number"
+                    label="MOD_COUNTUP_FIELD_TARGET_LABEL"
+                    description="MOD_COUNTUP_FIELD_TARGET_DESC"
+                    default="1234"
+                    min="0"
+                    required="true"
+                />
+                <field
+                    name="prefix"
+                    type="text"
+                    label="MOD_COUNTUP_FIELD_PREFIX_LABEL"
+                    description="MOD_COUNTUP_FIELD_PREFIX_DESC"
+                    default=""
+                />
+                <field
+                    name="suffix"
+                    type="text"
+                    label="MOD_COUNTUP_FIELD_SUFFIX_LABEL"
+                    description="MOD_COUNTUP_FIELD_SUFFIX_DESC"
+                    default=""
+                />
+                <field
+                    name="separator"
+                    type="list"
+                    label="MOD_COUNTUP_FIELD_SEPARATOR_LABEL"
+                    default=","
+                >
                     <option value=",">1,234</option>
                     <option value=".">1.234</option>
                     <option value=" ">1 234</option>
                     <option value="none">1234</option>
                 </field>
-                <field name="label" type="text" label="MOD_COUNTUP_FIELD_LABEL_LABEL" description="MOD_COUNTUP_FIELD_LABEL_DESC" default="" />
-                <field name="description" type="textarea" label="MOD_COUNTUP_FIELD_DESCRIPTION_LABEL" description="MOD_COUNTUP_FIELD_DESCRIPTION_DESC" rows="2" />
-                <field name="link" type="url" label="MOD_COUNTUP_FIELD_LINK_LABEL" description="MOD_COUNTUP_FIELD_LINK_DESC" filter="url" />
-                <field name="font_size" type="number" label="MOD_COUNTUP_FIELD_FONT_SIZE_LABEL" description="MOD_COUNTUP_FIELD_FONT_SIZE_DESC" default="3" min="1" max="10" step="0.1" />
+                <field
+                    name="label"
+                    type="text"
+                    label="MOD_COUNTUP_FIELD_LABEL_LABEL"
+                    description="MOD_COUNTUP_FIELD_LABEL_DESC"
+                    default=""
+                />
+                <field
+                    name="description"
+                    type="textarea"
+                    label="MOD_COUNTUP_FIELD_DESCRIPTION_LABEL"
+                    description="MOD_COUNTUP_FIELD_DESCRIPTION_DESC"
+                    rows="2"
+                />
+                <field
+                    name="link"
+                    type="url"
+                    label="MOD_COUNTUP_FIELD_LINK_LABEL"
+                    description="MOD_COUNTUP_FIELD_LINK_DESC"
+                    filter="url"
+                    validate="url"
+                    schemes="https"
+                />
+                <field
+                    name="font_size"
+                    type="number"
+                    label="MOD_COUNTUP_FIELD_FONT_SIZE_LABEL"
+                    description="MOD_COUNTUP_FIELD_FONT_SIZE_DESC"
+                    default="3"
+                    min="1"
+                    max="10"
+                    step="0.1"
+                />
             </fieldset>
         </fields>
     </config>
