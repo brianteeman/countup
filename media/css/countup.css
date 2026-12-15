@@ -9,6 +9,12 @@
     flex-direction: column;
     align-items: flex-start;
     font-variant-numeric: tabular-nums;
+    color: var(--countup-font-color, inherit);
+    background-color: var(--countup-background-color, transparent);
+    background-image: var(--countup-background-image, none);
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
 }
 
 .countup__value {
