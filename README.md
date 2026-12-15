@@ -1,19 +1,21 @@
 # Count Up
 
-A Joomla site module that displays a number counting up as it enters the visitor's viewport.
+A Joomla site module that displays an animated number with an optional label, description and link.
 
-The animation uses CSS scroll-driven animations. The module contains no JavaScript.
+The digit animation uses CSS registered custom properties. The module contains no JavaScript.
 
 ## Parameters
 
 - Target number
-- Optional prefix
-- Optional suffix
+- Optional prefix and suffix
 - Thousands separator
+- Optional label and description
+- Optional link
+- Number font size (em)
 
 ## Compatibility
 
-The animated effect requires browser support for CSS scroll-driven animations and registered custom properties. Browsers without the required support display the final number immediately. Visitors who request reduced motion also see the final number without animation.
+The animated effect requires browser support for registered CSS custom properties and the CSS functions used by the digit display. Browsers without the required support display the final number immediately. Visitors who request reduced motion also see the final number without animation.
 
 ## Installation
 
